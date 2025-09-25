@@ -1,0 +1,77 @@
+/* Main styles, fits block title styling */
+
+.ql-container.ql-snow {
+  border: none;
+}
+
+.ql-editor {
+  padding: 0;
+  font-size: 24px;
+  color: var(--color-gray-200);
+  overflow-y: hidden;
+  min-width: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ql-editor.ql-blank::before {
+  display: block;
+  position: static;
+  font-size: 24px;
+  color: var(--color-gray-300);
+  font-style: normal;
+}
+
+.ql-editor > p {
+  min-width: 1px;
+  text-overflow: ellipsis;
+}
+
+.ql-editor.ql-blank:focus::before {
+  content: "";
+}
+
+.ql-toolbar {
+  display: none;
+}
+
+.ql-tooltip {
+  display: none;
+}
+
+/* Block description styles */
+
+.description > .ql-editor {
+  font-size: 16px;
+}
+
+.description > .ql-editor.ql-blank::before {
+  font-size: 16px;
+}
+
+.description > .ql-editor.ql-blank:focus::before {
+  content: "";
+}
+
+/* Frame title */
+
+.above-block {
+  border: none;
+  padding: 0 0.4em !important;
+  transform: translateY(-140%);
+}
+
+.above-block .ql-editor {
+  font-size: 12px;
+  color: var(--color-gray-300);
+  pointer-events: none;
+}
+
+.above-block .ql-editor.ql-blank::before {
+  font-size: 12px;
+}
+
+.above-block .ql-editor.ql-blank:focus::before {
+  content: "Name";
+}
