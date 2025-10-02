@@ -31,6 +31,7 @@ export const createUpdateRequest = async ({
         return block.agent.actionGroupIds;
       }
     }
+    return actionGroupId ? [actionGroupId] : [];
   };
 
   fetch(
@@ -50,7 +51,7 @@ export const createUpdateRequest = async ({
           instructions: convertToHtml(block.agent?.promptInstructions || ""),
         },
         capabilities: [],
-        actionGroupIds: getNewActionGroupIds() || [],
+        actionGroupIds: getNewActionGroupIds(),
         type: "static",
       }),
     }
@@ -67,7 +68,7 @@ export const createUpdateRequest = async ({
             type: block.agent?.type || AgentType.STATIC,
             status: AgentStatus.READY,
             promptInstructions: block.agent?.promptInstructions || "",
-            actionGroupIds: getNewActionGroupIds() || [],
+            actionGroupIds: getNewActionGroupIds(),
             id: data.id,
           },
         });

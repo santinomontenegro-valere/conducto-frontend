@@ -5,6 +5,8 @@ import { getLeftRailId } from "../lib";
 import { BlockList } from "widgets/BlockList";
 import { SquareDashed } from "lucide-react";
 import { zoomToFit } from "features/zoom";
+import { ChatPanel } from "features/chat/ui/ChatPanel";
+import { getSelectedBlock } from "features/block-mutation";
 
 interface LeftRailProps {
   id: string;
@@ -12,6 +14,8 @@ interface LeftRailProps {
 
 export const LeftRail = (props: LeftRailProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const selected = getSelectedBlock(props.id);
+  const threadId = selected?.agent?.id;
 
   return (
     <>
@@ -33,6 +37,8 @@ export const LeftRail = (props: LeftRailProps) => {
           />
         </div>
         <BlockList {...props} />
+        <div className="my-4" />
+        <ChatPanel threadId={threadId} />
       </RailContainer>
     </>
   );
